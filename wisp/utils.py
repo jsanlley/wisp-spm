@@ -22,7 +22,7 @@ class GetCovarianceMatrix:
 
         # first, split the file into frames. ^END matches both VMD and ENDMDL
         # formats.
-        afile = open(context["pdb_path"], mode="r", encoding="utf-8")
+        afile = open(context["pdb_single_frame_path"], mode="r", encoding="utf-8")
         this_frame = []
         first_frame = True
         number_of_frames = 0
