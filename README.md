@@ -1,3 +1,31 @@
+## Changes in this fork
+
+**wisp-spm** is a fork of [durrantlab/wisp](https://github.com/durrantlab/wisp), based on upstream commit
+`fd5d4ce` (2025-07-03, "Update CODEOWNERS"). It adds an all-pairs shortest-path analysis ("shortest-path map", SPM)
+to WISP. It is used by [jsanlley/network-analysis](https://github.com/jsanlley/network-analysis) (`src/run_wisp.py`)
+to build residue interaction networks from MD trajectories.
+
+What changed and why:
+- **`wisp/paths.py`**: `GetPaths.calculate_all_shortest_paths()` (Dijkstra shortest paths between every pair of
+  nodes on the −log|C| network) and `GetPaths.analyze_shortest_paths()`, which counts how often each node and edge
+  is used across all those paths and writes `node_usage.txt`, `edge_usage.txt`, `hub_nodes.txt`,
+  `critical_edges.txt` and `path_lengths.txt`. Upstream WISP only follows paths between chosen source and sink
+  residues; the usage counts describe the whole network.
+- **`8040633`**: removed leftover calls to these functions from `GetPaths.__init__`. They used `self.corr_matrix`,
+  which does not exist, and crashed the run; the driver (`run_wisp.py` in network-analysis) calls them instead.
+- **`wisp/utils.py`**: `GetCovarianceMatrix` reads the frames from `pdb_single_frame_path` (was `pdb_path`), the key
+  `ContextManager` defines.
+- **`wisp/io.py`**: the WISP 1.x `UserInput` class and `log()` function, for the command-line drivers.
+- **Drivers**: `run_wisp_spm.py`, `run_wisp_spm-cm.py` (with `ContextManager`), `wisp-test-blank-userinput.py`.
+- **`pixi.lock`**: the environment used for the fork.
+
+Install: `pixi install` in this folder; the Python is `.pixi/envs/default/bin/python`. The package is installed in
+editable mode, which stores this folder's absolute path: after moving the folder, run `pixi reinstall wispy`.
+
+Everything below is upstream's README, unchanged.
+
+---
+
 <h1 align="center">WISP</h1>
 
 <h4 align="center">Calculate and visualize allosteric pathways from molecular trajectories.</h4>
